@@ -1,0 +1,714 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 7.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[     26296,        704]
+NotebookOptionsPosition[     24868,        652]
+NotebookOutlinePosition[     25491,        676]
+CellTagsIndexPosition[     25448,        673]
+WindowTitle->How Many Rectangles Are There? - Source
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["How Many Rectangles Are There?", "Section",
+ CellFrameColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108],
+ FontColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108]],
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"a", ">", "m"}], ",", 
+      RowBox[{
+       RowBox[{"a", "=", 
+        RowBox[{"m", "-", "1"}]}], ";", 
+       RowBox[{"b", "=", 
+        RowBox[{"Min", "[", 
+         RowBox[{"b", ",", 
+          RowBox[{"a", "+", "1"}]}], "]"}]}]}]}], "]"}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"c", ">", "n"}], ",", 
+      RowBox[{
+       RowBox[{"c", "=", 
+        RowBox[{"n", "-", "1"}]}], ";", 
+       RowBox[{"d", "=", 
+        RowBox[{"Min", "[", 
+         RowBox[{"d", ",", 
+          RowBox[{"c", "+", "1"}]}], "]"}]}]}]}], "]"}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"b", ">", "m"}], ",", 
+      RowBox[{"b", "=", "m"}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"d", ">", "n"}], ",", 
+      RowBox[{"d", "=", "n"}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"b", "\[LessEqual]", "a"}], ",", 
+      RowBox[{"b", "=", 
+       RowBox[{"a", "+", "1"}]}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"d", "\[LessEqual]", "c"}], ",", 
+      RowBox[{"d", "=", 
+       RowBox[{"c", "+", "1"}]}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"Column", "[", 
+     RowBox[{
+      RowBox[{"{", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"Text", "@", 
+         RowBox[{"Row", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"Style", "[", 
+             RowBox[{
+              RowBox[{"If", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"m", "\[Equal]", "1"}], "&&", 
+                 RowBox[{"n", "\[Equal]", "1"}]}], ",", "\"\<There is \>\"", 
+                ",", "\"\<There are \>\""}], "]"}], ",", "16", ",", " ", 
+              "Bold", ",", " ", 
+              RowBox[{"RGBColor", "[", 
+               RowBox[{".25", ",", ".43", ",", ".82"}], "]"}]}], "]"}], ",", 
+            RowBox[{"Style", "[", 
+             RowBox[{
+              RowBox[{"m", " ", "n", " ", 
+               RowBox[{"(", 
+                RowBox[{"m", "+", "1"}], ")"}], 
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"n", "+", "1"}], ")"}], "/", "4"}]}], ",", " ", "16",
+               ",", " ", "Bold", ",", " ", 
+              RowBox[{"RGBColor", "[", 
+               RowBox[{".25", ",", ".43", ",", ".82"}], "]"}]}], "]"}], ",", 
+            RowBox[{"Style", "[", 
+             RowBox[{
+              RowBox[{"If", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"m", "\[Equal]", "1"}], "&&", 
+                 RowBox[{"n", "\[Equal]", "1"}]}], ",", "\"\< rectangle.\>\"",
+                 ",", "\"\< rectangles.\>\""}], "]"}], ",", "16", ",", 
+              RowBox[{"RGBColor", "[", 
+               RowBox[{".25", ",", ".43", ",", ".82"}], "]"}], ",", "Bold"}], 
+             "]"}]}], "\[IndentingNewLine]", "}"}], "]"}]}], ",", 
+        "\[IndentingNewLine]", 
+        RowBox[{"Text", "@", 
+         RowBox[{"Row", "[", 
+          RowBox[{"{", 
+           RowBox[{"\"\<\\n\>\"", ",", "\n", "\t\t", 
+            RowBox[{"Style", "[", 
+             RowBox[{"\"\<Can you count them?\>\"", ",", "24", ",", 
+              RowBox[{"RGBColor", "[", 
+               RowBox[{".49", ",", "0", ",", "0"}], "]"}], ",", "Bold", ",", 
+              "Italic"}], "]"}], ",", "\[IndentingNewLine]", "\"\<\\n\>\""}], 
+           "\[IndentingNewLine]", "}"}], "]"}]}], ",", "\[IndentingNewLine]", 
+        
+        RowBox[{"Graphics", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"If", "[", 
+             RowBox[{"hint", ",", 
+              RowBox[{"{", 
+               RowBox[{"Green", ",", 
+                RowBox[{"Rectangle", "[", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"a", ",", "0"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"b", ",", "n"}], "}"}]}], "]"}], ",", "Red", ",", 
+                RowBox[{"Rectangle", "[", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"0", ",", "c"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"m", ",", "d"}], "}"}]}], "]"}]}], "}"}], ",", 
+              RowBox[{"{", "}"}]}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"Blue", ",", 
+              RowBox[{"Rectangle", "[", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{"a", ",", "c"}], "}"}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"b", ",", "d"}], "}"}]}], "]"}]}], "}"}], ",", 
+            RowBox[{"Table", "[", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"Line", "[", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"0", ",", "i"}], "}"}], ",", 
+                   RowBox[{"{", "  ", 
+                    RowBox[{"m", ",", "i"}], "}"}]}], "}"}], "]"}], ",", 
+                RowBox[{"Line", "[", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"j", ",", "0"}], "}"}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"j", ",", "n"}], "}"}]}], "}"}], "]"}]}], "}"}], 
+              ",", 
+              RowBox[{"{", 
+               RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"j", ",", "0", ",", "m"}], "}"}]}], "]"}]}], "}"}], 
+          ",", 
+          RowBox[{"ImageSize", "\[Rule]", 
+           RowBox[{"{", 
+            RowBox[{"400", ",", "300"}], "}"}]}]}], "]"}]}], 
+       "\[IndentingNewLine]", "}"}], ",", 
+      RowBox[{"Alignment", "\[Rule]", "Center"}]}], "]"}]}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"m", ",", "10", ",", "\"\<m columns\>\""}], "}"}], ",", "1", 
+     ",", "30", ",", "1", ",", 
+     RowBox[{"Appearance", "\[Rule]", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "Tiny"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"n", ",", "15", ",", "\"\<n rows\>\""}], "}"}], ",", "1", ",", 
+     "30", ",", "1", ",", 
+     RowBox[{"Appearance", "\[Rule]", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "Tiny"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", "\"\<\>\"", ",", "\[IndentingNewLine]", 
+   "\"\<corners\>\"", ",", "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"a", ",", "5", ",", "\"\<lower left\>\""}], "}"}], ",", "0", 
+     ",", 
+     RowBox[{"m", "-", "1"}], ",", "1", ",", 
+     RowBox[{"Appearance", "\[Rule]", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "Tiny"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"b", ",", "7", ",", "\"\<lower right\>\""}], "}"}], ",", 
+     RowBox[{"a", "+", "1"}], ",", "m", ",", "1", ",", 
+     RowBox[{"Appearance", "\[Rule]", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "Tiny"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"c", ",", "3", ",", "\"\<upper left\>\""}], "}"}], ",", "0", 
+     ",", 
+     RowBox[{"n", "-", "1"}], ",", "1", ",", 
+     RowBox[{"Appearance", "\[Rule]", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "Tiny"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"d", ",", "6", ",", "\"\<upper right\>\""}], "}"}], ",", 
+     RowBox[{"c", "+", "1"}], ",", "n", ",", "1", ",", 
+     RowBox[{"Appearance", "\[Rule]", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "Tiny"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", "\"\<\>\"", ",", "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{"hint", ",", 
+     RowBox[{"{", 
+      RowBox[{"False", ",", "True"}], "}"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"ControlPlacement", "\[Rule]", "Left"}], ",", 
+   RowBox[{"AutorunSequencing", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"1", ",", "2", ",", "7"}], "}"}]}]}], "\[IndentingNewLine]", 
+  "]"}]], "Input",
+ CellChangeTimes->{
+  3.35696210375764*^9, 3.467160297388885*^9, {3.4689472849006433`*^9, 
+   3.468947375067382*^9}, {3.4691992651118493`*^9, 3.469199280283433*^9}, {
+   3.46919931245469*^9, 3.469199313454671*^9}, {3.469199584761962*^9, 
+   3.469199588871258*^9}, {3.4691996279642572`*^9, 3.4691996348703747`*^9}, {
+   3.469255761017446*^9, 3.469255900296913*^9}, {3.469255969233531*^9, 
+   3.469255974077219*^9}, {3.4692560052955694`*^9, 3.469256077263398*^9}, {
+   3.4692561313720803`*^9, 3.4692561337158003`*^9}, {3.4692561823714275`*^9, 
+   3.4692561850901427`*^9}, {3.4692562178397236`*^9, 3.469256256917753*^9}, {
+   3.4692563286994624`*^9, 3.469256423621945*^9}, {3.4692564552783976`*^9, 
+   3.469256501888071*^9}, {3.469257191383737*^9, 3.4692572543360567`*^9}, {
+   3.4692573265695066`*^9, 3.469257580988125*^9}, {3.4692576186282682`*^9, 
+   3.4692576238625765`*^9}, {3.4692576580808887`*^9, 3.46925775954834*^9}, 
+   3.46925779389165*^9, {3.4692578290005755`*^9, 3.469257874124998*^9}, {
+   3.4692579063433356`*^9, 3.4692579106714053`*^9}, {3.469257983186102*^9, 
+   3.469257991701618*^9}, {3.4692580923722043`*^9, 3.4692581381372433`*^9}, {
+   3.469258200464571*^9, 3.469258255432617*^9}, {3.4692589147442904`*^9, 
+   3.4692589155567856`*^9}, {3.4692635970367146`*^9, 
+   3.4692636533328695`*^9}, {3.4701188443827457`*^9, 3.470118896600827*^9}, 
+   3.4701679245095863`*^9, {3.47016797405354*^9, 3.470167980656201*^9}, {
+   3.4701680194290776`*^9, 3.470168019679103*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`a$$ = 5, $CellContext`b$$ = 
+    7, $CellContext`c$$ = 3, $CellContext`d$$ = 6, $CellContext`hint$$ = 
+    False, $CellContext`m$$ = 10, $CellContext`n$$ = 15, Typeset`show$$ = 
+    True, Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`m$$], 10, "m columns"}, 1, 30, 1}, {{
+       Hold[$CellContext`n$$], 15, "n rows"}, 1, 30, 1}, {
+      Hold[""], Manipulate`Dump`ThisIsNotAControl}, {
+      Hold["corners"], Manipulate`Dump`ThisIsNotAControl}, {{
+       Hold[$CellContext`a$$], 5, "lower left"}, 0, 
+      Dynamic[$CellContext`m$$ - 1], 1}, {{
+       Hold[$CellContext`b$$], 7, "lower right"}, 
+      Dynamic[$CellContext`a$$ + 1], 
+      Dynamic[$CellContext`m$$], 1}, {{
+       Hold[$CellContext`c$$], 3, "upper left"}, 0, 
+      Dynamic[$CellContext`n$$ - 1], 1}, {{
+       Hold[$CellContext`d$$], 6, "upper right"}, 
+      Dynamic[$CellContext`c$$ + 1], 
+      Dynamic[$CellContext`n$$], 1}, {
+      Hold[""], Manipulate`Dump`ThisIsNotAControl}, {
+      Hold[$CellContext`hint$$], {False, True}}}, Typeset`size$$ = {
+    400., {191., 196.}}, Typeset`update$$ = 0, Typeset`initDone$$, 
+    Typeset`skipInitDone$$ = True, $CellContext`m$116053$$ = 
+    0, $CellContext`n$116054$$ = 0, $CellContext`a$116055$$ = 
+    0, $CellContext`b$116056$$ = 0, $CellContext`c$116057$$ = 
+    0, $CellContext`d$116058$$ = 0, $CellContext`hint$116059$$ = False}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`a$$ = 5, $CellContext`b$$ = 
+        7, $CellContext`c$$ = 3, $CellContext`d$$ = 6, $CellContext`hint$$ = 
+        False, $CellContext`m$$ = 10, $CellContext`n$$ = 15}, 
+      "ControllerVariables" :> {
+        Hold[$CellContext`m$$, $CellContext`m$116053$$, 0], 
+        Hold[$CellContext`n$$, $CellContext`n$116054$$, 0], 
+        Hold[$CellContext`a$$, $CellContext`a$116055$$, 0], 
+        Hold[$CellContext`b$$, $CellContext`b$116056$$, 0], 
+        Hold[$CellContext`c$$, $CellContext`c$116057$$, 0], 
+        Hold[$CellContext`d$$, $CellContext`d$116058$$, 0], 
+        Hold[$CellContext`hint$$, $CellContext`hint$116059$$, False]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, 
+      "Body" :> (
+       If[$CellContext`a$$ > $CellContext`m$$, $CellContext`a$$ = \
+$CellContext`m$$ - 1; $CellContext`b$$ = 
+          Min[$CellContext`b$$, $CellContext`a$$ + 1]]; 
+       If[$CellContext`c$$ > $CellContext`n$$, $CellContext`c$$ = \
+$CellContext`n$$ - 1; $CellContext`d$$ = 
+          Min[$CellContext`d$$, $CellContext`c$$ + 1]]; 
+       If[$CellContext`b$$ > $CellContext`m$$, $CellContext`b$$ = \
+$CellContext`m$$]; 
+       If[$CellContext`d$$ > $CellContext`n$$, $CellContext`d$$ = \
+$CellContext`n$$]; 
+       If[$CellContext`b$$ <= $CellContext`a$$, $CellContext`b$$ = \
+$CellContext`a$$ + 1]; 
+       If[$CellContext`d$$ <= $CellContext`c$$, $CellContext`d$$ = \
+$CellContext`c$$ + 1]; Column[{
+          Text[
+           Row[{
+             Style[
+              If[
+               And[$CellContext`m$$ == 1, $CellContext`n$$ == 1], "There is ",
+                "There are "], 16, Bold, 
+              RGBColor[0.25, 0.43, 0.82]], 
+             
+             Style[$CellContext`m$$ $CellContext`n$$ ($CellContext`m$$ + 
+               1) (($CellContext`n$$ + 1)/4), 16, Bold, 
+              RGBColor[0.25, 0.43, 0.82]], 
+             Style[
+              If[
+               And[$CellContext`m$$ == 1, $CellContext`n$$ == 1], 
+               " rectangle.", " rectangles."], 16, 
+              RGBColor[0.25, 0.43, 0.82], Bold]}]], 
+          Text[
+           Row[{"\n", 
+             Style["Can you count them?", 24, 
+              RGBColor[0.49, 0, 0], Bold, Italic], "\n"}]], 
+          Graphics[{
+            If[$CellContext`hint$$, {Green, 
+              
+              Rectangle[{$CellContext`a$$, 
+                0}, {$CellContext`b$$, $CellContext`n$$}], Red, 
+              
+              Rectangle[{
+               0, $CellContext`c$$}, {$CellContext`m$$, $CellContext`d$$}]}, \
+{}], {Blue, 
+             
+             Rectangle[{$CellContext`a$$, $CellContext`c$$}, \
+{$CellContext`b$$, $CellContext`d$$}]}, 
+            Table[{
+              Line[{{0, $CellContext`i}, {$CellContext`m$$, $CellContext`i}}], 
+              
+              Line[{{$CellContext`j, 
+                 0}, {$CellContext`j, $CellContext`n$$}}]}, {$CellContext`i, 
+              0, $CellContext`n$$}, {$CellContext`j, 0, $CellContext`m$$}]}, 
+           ImageSize -> {400, 300}]}, Alignment -> Center]), 
+      "Specifications" :> {{{$CellContext`m$$, 10, "m columns"}, 1, 30, 1, 
+         Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`n$$, 15, "n rows"}, 1, 30, 1, Appearance -> 
+         "Labeled", ImageSize -> Tiny}, "", 
+        "corners", {{$CellContext`a$$, 5, "lower left"}, 0, 
+         Dynamic[$CellContext`m$$ - 1], 1, Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`b$$, 7, "lower right"}, 
+         Dynamic[$CellContext`a$$ + 1], 
+         Dynamic[$CellContext`m$$], 1, Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`c$$, 3, "upper left"}, 0, 
+         Dynamic[$CellContext`n$$ - 1], 1, Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`d$$, 6, "upper right"}, 
+         Dynamic[$CellContext`c$$ + 1], 
+         Dynamic[$CellContext`n$$], 1, Appearance -> "Labeled", ImageSize -> 
+         Tiny}, "", {$CellContext`hint$$, {False, True}}}, 
+      "Options" :> {ControlPlacement -> Left, AutorunSequencing -> {1, 2, 7}},
+       "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{625., {220., 225.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellID->9574453],
+
+Cell[CellGroupData[{
+
+Cell["Caption", "Section",
+ CellFrameColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108],
+ FontColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108]],
+
+Cell[TextData[{
+ "Find a general formula involving ",
+ Cell[BoxData[
+  FormBox["m", TraditionalForm]], "InlineMath"],
+ " and ",
+ Cell[BoxData[
+  FormBox["n", TraditionalForm]], "InlineMath"],
+ " for the total number of rectangles. There is a second hint in the details, \
+but do not look too quickly\[LongDash]thinking about the solution is more \
+important than the answer. Note that a square is a special kind of rectangle, \
+so count them too. "
+}], "Text"]
+}, Close]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Details", "Section",
+ CellFrameColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108],
+ FontColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108]],
+
+Cell["Hint 1: Click the hint checkbox.", "Text"],
+
+Cell[TextData[{
+ "Hint 2: Choose an ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"x", "\[Times]", "1"}], TraditionalForm]], "InlineMath"],
+ " horizontal rectangle ",
+ Cell[BoxData[
+  FormBox["X", TraditionalForm]], "InlineMath"],
+ " on the bottom and a ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"1", "\[Times]", "y"}], TraditionalForm]], "InlineMath"],
+ " vertical rectangle ",
+ Cell[BoxData[
+  FormBox["Y", TraditionalForm]], "InlineMath"],
+ " on the left. Add all the rectangles above ",
+ Cell[BoxData[
+  FormBox["X", TraditionalForm]], "InlineMath"],
+ " to form a green strip across the big ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"m", "\[Times]", "n"}], TraditionalForm]], "InlineMath"],
+ " rectangle ",
+ Cell[BoxData[
+  FormBox["R", TraditionalForm]], "InlineMath"],
+ ". Similarly, add all the rectangles to the right of ",
+ Cell[BoxData[
+  FormBox["Y", TraditionalForm]], "InlineMath"],
+ " to form a red strip across ",
+ Cell[BoxData[
+  FormBox["R", TraditionalForm]], "InlineMath"],
+ ". The two strips overlap to form a blue rectangle ",
+ Cell[BoxData[
+  FormBox["B", TraditionalForm]], "InlineMath"],
+ ". ",
+ Cell[BoxData[
+  FormBox["X", TraditionalForm]], "InlineMath"],
+ " and ",
+ Cell[BoxData[
+  FormBox["Y", TraditionalForm]], "InlineMath"],
+ " determine ",
+ Cell[BoxData[
+  FormBox["B", TraditionalForm]], "InlineMath"],
+ " uniquely and vice versa. To find how many ways there are to form a blue \
+rectangle, count the number of pairs ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"{", 
+    RowBox[{"X", ",", "Y"}], "}"}], TraditionalForm]], "InlineMath"],
+ "."
+}], "Text"],
+
+Cell[TextData[{
+ "Hint 3: In a row of length ",
+ Cell[BoxData[
+  FormBox["n", TraditionalForm]], "InlineMath"],
+ " there are ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+   "1", " ", "+", " ", "2", " ", "+", " ", "3", " ", "+", " ", "\[Ellipsis]", 
+    "+", " ", "n", " "}], TraditionalForm]], "InlineMath"],
+ " rectangles. "
+}], "Text"],
+
+Cell[TextData[{
+ "This problem generalizes to how many rectangular sub-boxes can be made from \
+a three-dimensional rectangular box of dimensions ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"m", "\[Times]", "n", "\[Times]", "p"}], TraditionalForm]], 
+  "InlineMath"],
+ ", where ",
+ Cell[BoxData[
+  FormBox["m", TraditionalForm]], "InlineMath"],
+ ", ",
+ Cell[BoxData[
+  FormBox["n", TraditionalForm]], "InlineMath"],
+ ", and ",
+ Cell[BoxData[
+  FormBox["p", TraditionalForm]], "InlineMath"],
+ " are positive integers. Sketch a hint and derive the formula."
+}], "Text"]
+}, Close]],
+
+Cell[CellGroupData[{
+
+Cell["THIS NOTEBOOK IS THE SOURCE CODE FROM", "Text",
+ CellFrame->{{0, 0}, {0, 1}},
+ CellMargins->{{48, 10}, {4, 28}},
+ CellGroupingRules->{"SectionGrouping", 25},
+ CellFrameMargins->{{48, 48}, {6, 5}},
+ CellFrameColor->RGBColor[0.691905, 0.790311, 0.300252],
+ FontFamily->"Helvetica",
+ FontSize->10,
+ FontWeight->"Bold",
+ FontColor->RGBColor[0.691905, 0.790311, 0.300252]],
+
+Cell[TextData[{
+ "\"",
+ ButtonBox["How Many Rectangles Are There?",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/HowManyRectanglesAreThere/"], None},
+  ButtonNote->
+   "http://demonstrations.wolfram.com/HowManyRectanglesAreThere/"],
+ "\"",
+ " from ",
+ ButtonBox["The Wolfram Demonstrations Project",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/"],
+ "\[ParagraphSeparator]\[NonBreakingSpace]",
+ ButtonBox["http://demonstrations.wolfram.com/HowManyRectanglesAreThere/",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/HowManyRectanglesAreThere/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/HowManyRectanglesAreThere/"]
+}], "Text",
+ CellMargins->{{48, Inherited}, {0, Inherited}},
+ FontFamily->"Verdana",
+ FontSize->10,
+ FontColor->GrayLevel[0.5]],
+
+Cell[" ", "Text",
+ CellFrame->{{0, 0}, {0, 1}},
+ CellMargins->{{48, 10}, {4, 28}},
+ CellGroupingRules->{"SectionGrouping", 25},
+ CellFrameMargins->{{48, 48}, {6, 5}},
+ CellFrameColor->RGBColor[0.691905, 0.790311, 0.300252],
+ FontFamily->"Helvetica",
+ FontSize->10,
+ FontWeight->"Bold",
+ FontColor->RGBColor[0.691905, 0.790311, 0.300252]],
+
+Cell[TextData[{
+ "Contributed by: ",
+ ButtonBox["Abraham Gadalla",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/author.html?author=Abraham+\
+Gadalla"], None},
+  ButtonNote->
+   "http://demonstrations.wolfram.com/author.html?author=Abraham+Gadalla"]
+}], "Text",
+ CellDingbat->"\[FilledSmallSquare]",
+ CellMargins->{{66, 48}, {2, 4}},
+ FontFamily->"Verdana",
+ FontSize->10,
+ FontColor->GrayLevel[0.6]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "A full-function Wolfram ",
+ StyleBox["Mathematica",
+  FontSlant->"Italic"],
+ " system (Version 6 or higher) is required to edit this notebook.\n",
+ StyleBox[ButtonBox["GET WOLFRAM MATHEMATICA \[RightGuillemet]",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://www.wolfram.com/products/mathematica/"], None},
+  ButtonNote->"http://www.wolfram.com/products/mathematica/"],
+  FontFamily->"Helvetica",
+  FontWeight->"Bold",
+  FontSlant->"Italic",
+  FontColor->RGBColor[1, 0.42, 0]]
+}], "Text",
+ CellFrame->True,
+ CellMargins->{{48, 68}, {8, 28}},
+ CellFrameMargins->12,
+ CellFrameColor->RGBColor[0.865507, 0.90634, 0.680751],
+ CellChangeTimes->{3.3750111182355957`*^9},
+ ParagraphSpacing->{1., 1.},
+ FontFamily->"Verdana",
+ FontSize->10,
+ FontColor->GrayLevel[0.411765],
+ Background->RGBColor[0.986023, 0.991363, 0.969818]],
+
+Cell[TextData[{
+ "\[Copyright] ",
+ StyleBox[ButtonBox["The Wolfram Demonstrations Project & Contributors",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/"],
+  FontColor->GrayLevel[0.6]],
+ "\[ThickSpace]\[ThickSpace]\[ThickSpace]|\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+ StyleBox[ButtonBox["Terms of Use",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/termsofuse.html"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/termsofuse.html"],
+  FontColor->GrayLevel[0.6]],
+ "\[ThickSpace]\[ThickSpace]\[ThickSpace]|\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+ StyleBox[ButtonBox["Make a new version of this Demonstration \
+\[RightGuillemet]",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/participate/upload.jsp?id=\
+HowManyRectanglesAreThere"], None},
+  ButtonNote->None],
+  FontColor->GrayLevel[0.6]]
+}], "Text",
+ CellFrame->{{0, 0}, {0, 0.5}},
+ CellMargins->{{48, 10}, {20, 50}},
+ CellFrameMargins->{{6, 0}, {6, 6}},
+ CellFrameColor->GrayLevel[0.6],
+ FontFamily->"Verdana",
+ FontSize->9,
+ FontColor->GrayLevel[0.6]]
+}, Open  ]]
+}, Open  ]]
+},
+Editable->True,
+Saveable->False,
+ScreenStyleEnvironment->"Working",
+WindowSize->{780, 650},
+WindowMargins->{{Inherited, Inherited}, {Inherited, 0}},
+WindowElements->{
+ "StatusArea", "MemoryMonitor", "MagnificationPopUp", "VerticalScrollBar", 
+  "MenuBar"},
+WindowTitle->"How Many Rectangles Are There? - Source",
+DockedCells->{},
+CellContext->Notebook,
+FrontEndVersion->"7.0 for Microsoft Windows (32-bit) (February 18, 2009)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[620, 23, 222, 4, 70, "Section"],
+Cell[845, 29, 9932, 237, 70, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10814, 271, 6357, 129, 70, "Output",
+ CellID->9574453],
+Cell[CellGroupData[{
+Cell[17196, 404, 199, 4, 70, "Section"],
+Cell[17398, 410, 460, 11, 70, "Text"]
+}, Close]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17906, 427, 199, 4, 70, "Section"],
+Cell[18108, 433, 48, 0, 70, "Text"],
+Cell[18159, 435, 1573, 50, 70, "Text"],
+Cell[19735, 487, 333, 11, 70, "Text"],
+Cell[20071, 500, 563, 17, 70, "Text"]
+}, Close]],
+Cell[CellGroupData[{
+Cell[20670, 522, 373, 9, 70, "Text",
+ CellGroupingRules->{"SectionGrouping", 25}],
+Cell[21046, 533, 936, 25, 70, "Text"],
+Cell[21985, 560, 337, 9, 70, "Text",
+ CellGroupingRules->{"SectionGrouping", 25}],
+Cell[22325, 571, 439, 14, 70, "Text"],
+Cell[CellGroupData[{
+Cell[22789, 589, 847, 24, 70, "Text"],
+Cell[23639, 615, 1201, 33, 70, "Text"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+(* NotebookSignature gQzNFaK6PSMjZBDPftnGAqLv *)

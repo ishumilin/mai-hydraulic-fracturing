@@ -1,0 +1,693 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 6.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[     26568,        683]
+NotebookOptionsPosition[     25486,        642]
+NotebookOutlinePosition[     26093,        666]
+CellTagsIndexPosition[     26050,        663]
+WindowFrame->Normal
+ContainsDynamic->True *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Octahedral Ring", "Section",
+ CellFrameColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108],
+ FontColor->RGBColor[
+  0.6449835965514611, 0.758632791638056, 0.2516823071641108]],
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"\[Phi]", "=", "GoldenRatio"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"\[Alpha]", "=", 
+     RowBox[{"ArcTan", "[", "\[Phi]", "]"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"\[Beta]", "=", 
+     RowBox[{"ArcTan", "[", 
+      RowBox[{"1", "/", "\[Phi]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"\[Delta]", "=", 
+     RowBox[{"ArcTan", "[", 
+      RowBox[{"1", "/", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", 
+         RowBox[{"1", "/", "\[Phi]"}]}], ")"}]}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"dia", "=", 
+     RowBox[{"N", "[", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"1", "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "+", "\[Phi]"}], ")"}], "^", "2"}]}], "]"}], "]"}]}], 
+    ";", "\[IndentingNewLine]", 
+    RowBox[{"s", "=", 
+     RowBox[{
+      RowBox[{"\[Phi]", "^", "3"}], "/", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"2", 
+        RowBox[{"Pi", "/", "20"}]}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"p2", "=", 
+     RowBox[{"\[Phi]", "/", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"2", 
+        RowBox[{"Pi", "/", "10"}]}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"dif", "=", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{
+       RowBox[{"dia", "^", "2"}], "-", 
+       RowBox[{"p2", "^", "2"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"vA", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", "\[Phi]"}], ",", " ", "1", ",", "0"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"vB", "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "2", ",", "0"}], "}"}]}], ";", "\[IndentingNewLine]", 
+    
+    RowBox[{"vC", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "\[Phi]"}], ",", " ", "1", ",", "0"}], 
+      "}"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"vE", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", "\[Phi]"}], ",", "\[Phi]", ",", "1"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"vG", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "\[Phi]"}], ",", "\[Phi]", ",", "1"}], 
+      "}"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"vH", "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       RowBox[{"1", "/", "\[Phi]"}], ",", "1"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"tr9", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vA", ",", "vH", ",", "vC"}], "}"}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"z", "=", 
+     RowBox[{"y1", " ", 
+      RowBox[{"Tan", "[", "\[Alpha]", "]"}]}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"y2", "=", 
+     RowBox[{"z", "/", 
+      RowBox[{"Tan", "[", "\[Delta]", "]"}]}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"y", "=", 
+     RowBox[{"y1", "+", "y2"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"x0", "=", 
+     RowBox[{"y", "/", 
+      RowBox[{"Tan", "[", "\[Alpha]", "]"}]}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"x", "=", 
+     RowBox[{
+      RowBox[{"1", "/", "\[Phi]"}], "-", "x0"}]}], ";", "\[IndentingNewLine]",
+     
+    RowBox[{"vH1", "=", 
+     RowBox[{"{", 
+      RowBox[{"x0", ",", 
+       RowBox[{
+        RowBox[{"1", "/", "\[Phi]"}], "+", "y"}], ",", "1"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"vH2", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "x0"}], ",", 
+       RowBox[{
+        RowBox[{"1", "/", "\[Phi]"}], "+", "y"}], ",", "1"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"vH3", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "\[Phi]"}], ",", 
+       RowBox[{"1", "+", "y1"}], ",", "z"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", " ", 
+    RowBox[{"vH4", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "x"}], ",", 
+       RowBox[{"1", "+", "y"}], ",", "0"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"vH5", "=", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"1", "+", "y"}], ",", "0"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"vH6", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", "\[Phi]"}], ",", 
+       RowBox[{"1", "+", "y1"}], ",", "z"}], "}"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"hex", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{
+       "vH1", ",", "vH2", ",", "vH3", ",", "vH4", ",", "vH5", ",", "vH6"}], 
+       "}"}], "]"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"h1", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vH", ",", "vH1", ",", "vH2"}], "}"}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"h2", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vH", ",", "vH2", ",", "vH3", ",", "vC"}], "}"}], "]"}]}], ";",
+     "\[IndentingNewLine]", 
+    RowBox[{"h3", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vC", ",", "vH4", ",", "vH3"}], "}"}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"h4", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vA", ",", "vC", ",", "vH4", ",", "vH5"}], "}"}], "]"}]}], ";",
+     "\[IndentingNewLine]", 
+    RowBox[{"h5", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vA", ",", "vH5", ",", "vH6"}], "}"}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"h6", "=", 
+     RowBox[{"Polygon", "[", 
+      RowBox[{"{", 
+       RowBox[{"vA", ",", "vH6", ",", "vH1", ",", "vH"}], "}"}], "]"}]}], ";",
+     "\[IndentingNewLine]", 
+    RowBox[{"got0", "=", 
+     RowBox[{"{", 
+      RowBox[{
+      "tr9", ",", "hex", ",", "h1", ",", "h2", ",", "h3", ",", "h4", ",", 
+       "h5", ",", "h6"}], "}"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"got1", "=", 
+     RowBox[{"Rotate", "[", 
+      RowBox[{"got0", ",", "Pi", ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0", ",", "0"}], "}"}]}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"got2", "=", 
+     RowBox[{"{", 
+      RowBox[{"got0", ",", "got1"}], "}"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"got3", "=", 
+     RowBox[{"Rotate", "[", 
+      RowBox[{"got2", ",", 
+       RowBox[{"-", "\[Beta]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0", ",", "0"}], "}"}]}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"u10", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Rotate", "[", 
+        RowBox[{"got3", ",", 
+         RowBox[{"i", "*", "2", 
+          RowBox[{"Pi", "/", "5"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "5"}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]",
+     
+    RowBox[{"pos1", "=", 
+     RowBox[{"Translate", "[", 
+      RowBox[{"u10", ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "s", ",", 
+         RowBox[{
+          RowBox[{"-", "dif"}], "/", "2"}]}], "}"}]}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"fa", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Rotate", "[", 
+        RowBox[{"pos1", ",", 
+         RowBox[{"i", "*", "2", 
+          RowBox[{"Pi", "/", "5"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "5"}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]",
+     
+    RowBox[{"pos2", "=", 
+     RowBox[{"Rotate", "[", 
+      RowBox[{
+       RowBox[{"Translate", "[", 
+        RowBox[{
+         RowBox[{"Rotate", "[", 
+          RowBox[{"u10", ",", "Pi", ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "s", ",", 
+           RowBox[{"dif", "/", "2"}]}], "}"}]}], "]"}], ",", 
+       RowBox[{
+        RowBox[{"-", "2"}], 
+        RowBox[{"Pi", "/", "10"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"fb", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Rotate", "[", 
+        RowBox[{"pos2", ",", 
+         RowBox[{"i", "*", "2", 
+          RowBox[{"Pi", "/", "5"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "5"}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]",
+     
+    RowBox[{"ico", "=", 
+     RowBox[{
+      RowBox[{"PolyhedronData", "[", "\"\<Icosahedron\>\"", "]"}], "[", 
+      RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+    RowBox[{"icot", "=", 
+     RowBox[{"Translate", "[", 
+      RowBox[{
+       RowBox[{"Scale", "[", 
+        RowBox[{
+         RowBox[{"Rotate", "[", 
+          RowBox[{"ico", ",", 
+           RowBox[{"Pi", "/", "2"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
+         RowBox[{
+          RowBox[{"2", "/", "\[Phi]"}], 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "1", ",", "1"}], "}"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "s", ",", 
+         RowBox[{
+          RowBox[{"-", "dif"}], "/", "2"}]}], "}"}]}], "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Graphics3D", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"fa", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".45", ",", ".7", ",", ".55"}], "]"}], ",", "fb"}], "}"}], 
+        ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"RGBColor", "[", 
+           RowBox[{"1", ",", ".47", ",", "0"}], "]"}], ",", "icot"}], "}"}]}],
+        "}"}], ",", 
+      RowBox[{"Boxed", "\[Rule]", "False"}], ",", 
+      RowBox[{"ViewAngle", "\[Rule]", 
+       RowBox[{"Pi", "/", "30"}]}], ",", 
+      RowBox[{"ViewPoint", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "10"}], "}"}]}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"y1", ",", 
+       RowBox[{
+        RowBox[{"1", "/", "GoldenRatio"}], "/", "2"}], ",", 
+       "\"\<build octahedron\>\""}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"1", "/", "GoldenRatio"}], "/", "2"}], ",", 
+     RowBox[{"1", "/", "GoldenRatio"}]}], "}"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"TrackedSymbols", "\[Rule]", 
+    RowBox[{"{", "y1", "}"}]}], ",", 
+   RowBox[{"ContinuousAction", "\[Rule]", "False"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.37784095046875*^9, 3.377840979890625*^9}, {
+   3.37784102984375*^9, 3.377841031734375*^9}, {3.37784165615625*^9, 
+   3.377841662375*^9}, {3.377841813828125*^9, 3.37784188728125*^9}, {
+   3.377842409171875*^9, 3.377842436390625*^9}, {3.377842467125*^9, 
+   3.37784249209375*^9}, {3.37784252765625*^9, 3.377842527953125*^9}, {
+   3.3778425680625*^9, 3.377842582265625*^9}, {3.37784293015625*^9, 
+   3.377842931484375*^9}, {3.377843053765625*^9, 3.377843066171875*^9}, {
+   3.37784313609375*^9, 3.37784313728125*^9}, {3.377843226765625*^9, 
+   3.3778432693125*^9}, {3.37784337346875*^9, 3.37784340325*^9}, {
+   3.377843435109375*^9, 3.377843472796875*^9}, {3.377843541859375*^9, 
+   3.3778436811875*^9}, {3.3778437215*^9, 3.37784372328125*^9}, {
+   3.37784601821875*^9, 3.377846034515625*^9}, {3.377846262890625*^9, 
+   3.377846317234375*^9}, 3.377846372*^9, {3.377846492921875*^9, 
+   3.377846555421875*^9}, {3.377846655703125*^9, 3.377846797*^9}, 
+   3.37784683059375*^9, {3.3778468611875*^9, 3.377846988796875*^9}, {
+   3.377847913125*^9, 3.377847920796875*^9}, 3.37784801371875*^9, {
+   3.377848181921875*^9, 3.37784830740625*^9}, {3.377848368859375*^9, 
+   3.377848446859375*^9}, {3.377848507234375*^9, 3.377848520796875*^9}, {
+   3.37785237253125*^9, 3.3778524*^9}, {3.37785251484375*^9, 
+   3.377852517984375*^9}, {3.3778525736875*^9, 3.377852582359375*^9}, {
+   3.377852971265625*^9, 3.377852974921875*^9}, {3.377853041421875*^9, 
+   3.377853048234375*^9}, {3.377853157765625*^9, 3.377853158671875*^9}, {
+   3.377853189921875*^9, 3.377853199390625*^9}, {3.377853231875*^9, 
+   3.37785336609375*^9}, {3.37785340084375*^9, 3.377853444765625*^9}, {
+   3.377853538765625*^9, 3.377853544453125*^9}, 3.377853638203125*^9, {
+   3.377853701390625*^9, 3.37785370165625*^9}, {3.377853774859375*^9, 
+   3.377853828421875*^9}, 3.377854727765625*^9, {3.3778547846875*^9, 
+   3.377854806203125*^9}, 3.37785493565625*^9, {3.37785500290625*^9, 
+   3.377855084296875*^9}, {3.377855385078125*^9, 3.377855436546875*^9}, {
+   3.377904561328125*^9, 3.377904586484375*^9}, {3.377904618234375*^9, 
+   3.377904621078125*^9}, {3.377904687609375*^9, 3.377904691796875*^9}, {
+   3.37790481290625*^9, 3.3779048561875*^9}, {3.37790493934375*^9, 
+   3.377904959609375*^9}, {3.3779050594375*^9, 3.37790506715625*^9}, {
+   3.377905109796875*^9, 3.377905145328125*^9}, {3.377905179359375*^9, 
+   3.377905209*^9}, {3.377905255984375*^9, 3.37790527809375*^9}, {
+   3.377905374671875*^9, 3.377905465296875*^9}, {3.377905499328125*^9, 
+   3.37790557290625*^9}, 3.377905606671875*^9, {3.37790563890625*^9, 
+   3.37790564253125*^9}, {3.37790567671875*^9, 3.37790567965625*^9}, {
+   3.37790614428125*^9, 3.377906145859375*^9}, {3.377906186109375*^9, 
+   3.377906210140625*^9}, {3.37790626203125*^9, 3.37790627959375*^9}, {
+   3.3779070551875*^9, 3.377907057703125*^9}, {3.377907117578125*^9, 
+   3.3779071668125*^9}, {3.377907238484375*^9, 3.37790727996875*^9}, {
+   3.3779073363125*^9, 3.37790736596875*^9}, {3.377907460921875*^9, 
+   3.37790747159375*^9}, 3.37790750196875*^9, {3.377907538609375*^9, 
+   3.3779079346875*^9}, {3.3779081445625*^9, 3.377908251578125*^9}, {
+   3.377908351671875*^9, 3.377908387453125*^9}, {3.377908571984375*^9, 
+   3.37790868109375*^9}, {3.37790884278125*^9, 3.377908967328125*^9}, {
+   3.378411328890625*^9, 3.378411347171875*^9}, {3.378411380234375*^9, 
+   3.37841138825*^9}, 3.378411459375*^9, {3.37841162584375*^9, 
+   3.378411642515625*^9}, {3.378411677703125*^9, 3.378411677953125*^9}, {
+   3.378412002546875*^9, 3.378412025453125*^9}, {3.378412130578125*^9, 
+   3.378412177984375*^9}, {3.384435295984375*^9, 3.384435390796875*^9}, {
+   3.384519284284602*^9, 3.3845192906281085`*^9}, {3.384519390889883*^9, 
+   3.3845193934054117`*^9}, {3.384879995234391*^9, 3.3848800000312047`*^9}},
+ CellID->665604421]
+}, Open  ]],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`y1$$ = Rational[1, 2]/GoldenRatio, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`y1$$], Rational[1, 2]/GoldenRatio, 
+       "build octahedron"}, Rational[1, 2]/GoldenRatio, GoldenRatio^(-1)}}, 
+    Typeset`size$$ = {360., {178., 182.}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`y1$135978$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`y1$$ = Rational[1, 2]/GoldenRatio}, 
+      "ControllerVariables" :> {
+        Hold[$CellContext`y1$$, $CellContext`y1$135978$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, 
+      "Body" :> ($CellContext`\[Phi] = GoldenRatio; $CellContext`\[Alpha] = 
+        ArcTan[$CellContext`\[Phi]]; $CellContext`\[Beta] = 
+        ArcTan[1/$CellContext`\[Phi]]; $CellContext`\[Delta] = 
+        ArcTan[1/(1 - 1/$CellContext`\[Phi])]; $CellContext`dia = N[
+          Sqrt[
+          1 + (1 + $CellContext`\[Phi])^2]]; $CellContext`s = $CellContext`\
+\[Phi]^3/Cos[2 (Pi/20)]; $CellContext`p2 = $CellContext`\[Phi]/Sin[
+         2 (Pi/10)]; $CellContext`dif = 
+        Sqrt[$CellContext`dia^2 - $CellContext`p2^2]; $CellContext`vA = {
+         1/$CellContext`\[Phi], 1, 0}; $CellContext`vB = {0, 2, 
+         0}; $CellContext`vC = {(-1)/$CellContext`\[Phi], 1, 
+          0}; $CellContext`vE = {
+         1/$CellContext`\[Phi], $CellContext`\[Phi], 
+          1}; $CellContext`vG = {(-1)/$CellContext`\[Phi], \
+$CellContext`\[Phi], 1}; $CellContext`vH = {
+         0, 1/$CellContext`\[Phi], 1}; $CellContext`tr9 = 
+        Polygon[{$CellContext`vA, $CellContext`vH, $CellContext`vC}]; \
+$CellContext`z = $CellContext`y1$$ 
+         Tan[$CellContext`\[Alpha]]; $CellContext`y2 = $CellContext`z/
+         Tan[$CellContext`\[Delta]]; $CellContext`y = $CellContext`y1$$ + \
+$CellContext`y2; $CellContext`x0 = $CellContext`y/
+         Tan[$CellContext`\[Alpha]]; $CellContext`x = 
+        1/$CellContext`\[Phi] - $CellContext`x0; $CellContext`vH1 = \
+{$CellContext`x0, 1/$CellContext`\[Phi] + $CellContext`y, 
+          1}; $CellContext`vH2 = {-$CellContext`x0, 
+          1/$CellContext`\[Phi] + $CellContext`y, 
+          1}; $CellContext`vH3 = {(-1)/$CellContext`\[Phi], 
+          1 + $CellContext`y1$$, $CellContext`z}; $CellContext`vH4 = \
+{-$CellContext`x, 1 + $CellContext`y, 0}; $CellContext`vH5 = {$CellContext`x, 
+          1 + $CellContext`y, 0}; $CellContext`vH6 = {
+         1/$CellContext`\[Phi], 
+          1 + $CellContext`y1$$, $CellContext`z}; $CellContext`hex = 
+        Polygon[{$CellContext`vH1, $CellContext`vH2, $CellContext`vH3, \
+$CellContext`vH4, $CellContext`vH5, $CellContext`vH6}]; $CellContext`h1 = 
+        Polygon[{$CellContext`vH, $CellContext`vH1, $CellContext`vH2}]; \
+$CellContext`h2 = 
+        Polygon[{$CellContext`vH, $CellContext`vH2, $CellContext`vH3, \
+$CellContext`vC}]; $CellContext`h3 = 
+        Polygon[{$CellContext`vC, $CellContext`vH4, $CellContext`vH3}]; \
+$CellContext`h4 = 
+        Polygon[{$CellContext`vA, $CellContext`vC, $CellContext`vH4, \
+$CellContext`vH5}]; $CellContext`h5 = 
+        Polygon[{$CellContext`vA, $CellContext`vH5, $CellContext`vH6}]; \
+$CellContext`h6 = 
+        Polygon[{$CellContext`vA, $CellContext`vH6, $CellContext`vH1, \
+$CellContext`vH}]; $CellContext`got0 = {$CellContext`tr9, $CellContext`hex, \
+$CellContext`h1, $CellContext`h2, $CellContext`h3, $CellContext`h4, \
+$CellContext`h5, $CellContext`h6}; $CellContext`got1 = 
+        Rotate[$CellContext`got0, Pi, {1, 0, 
+          0}]; $CellContext`got2 = {$CellContext`got0, $CellContext`got1}; \
+$CellContext`got3 = 
+        Rotate[$CellContext`got2, -$CellContext`\[Beta], {1, 0, 
+          0}]; $CellContext`u10 = Table[
+          
+          Rotate[$CellContext`got3, ($CellContext`i 2) (Pi/5), {0, 0, 
+           1}], {$CellContext`i, 5}]; $CellContext`pos1 = 
+        Translate[$CellContext`u10, {
+          0, $CellContext`s, (-$CellContext`dif)/2}]; $CellContext`fa = 
+        Table[
+          
+          Rotate[$CellContext`pos1, ($CellContext`i 2) (Pi/5), {0, 0, 
+           1}], {$CellContext`i, 5}]; $CellContext`pos2 = Rotate[
+          Translate[
+           Rotate[$CellContext`u10, Pi, {0, 0, 1}], {
+           0, $CellContext`s, $CellContext`dif/2}], (-2) (Pi/10), {0, 0, 
+          1}]; $CellContext`fb = Table[
+          
+          Rotate[$CellContext`pos2, ($CellContext`i 2) (Pi/5), {0, 0, 
+           1}], {$CellContext`i, 5}]; $CellContext`ico = Part[
+          PolyhedronData["Icosahedron"], 1]; $CellContext`icot = Translate[
+          Scale[
+           
+           Rotate[$CellContext`ico, Pi/2, {0, 0, 1}], (
+            2/$CellContext`\[Phi]) {1, 1, 1}, {0, 0, 0}], {
+          0, $CellContext`s, (-$CellContext`dif)/2}]; 
+       Graphics3D[{$CellContext`fa, {
+           RGBColor[0.45, 0.7, 0.55], $CellContext`fb}, {
+           RGBColor[1, 0.47, 0], $CellContext`icot}}, Boxed -> False, 
+         ViewAngle -> Pi/30, ViewPoint -> {0, 0, 10}]), 
+      "Specifications" :> {{{$CellContext`y1$$, Rational[1, 2]/GoldenRatio, 
+          "build octahedron"}, Rational[1, 2]/GoldenRatio, GoldenRatio^(-1)}},
+       "Options" :> {
+       TrackedSymbols -> {$CellContext`y1$$}, ContinuousAction -> False}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{404., {221., 226.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellID->157859705],
+
+Cell[CellGroupData[{
+
+Cell["THIS NOTEBOOK IS THE SOURCE CODE FROM", "Text",
+ CellFrame->{{0, 0}, {0, 1}},
+ CellMargins->{{48, 10}, {4, 28}},
+ CellGroupingRules->{"SectionGrouping", 25},
+ CellFrameMargins->{{48, 48}, {6, 5}},
+ CellFrameColor->RGBColor[0.691905, 0.790311, 0.300252],
+ FontFamily->"Helvetica",
+ FontSize->10,
+ FontWeight->"Bold",
+ FontColor->RGBColor[0.691905, 0.790311, 0.300252]],
+
+Cell[TextData[{
+ "\"",
+ ButtonBox["Octahedral Ring",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/OctahedralRing/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/OctahedralRing/"],
+ "\"",
+ " from ",
+ ButtonBox["The Wolfram Demonstrations Project",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/"],
+ "\[ParagraphSeparator]\[NonBreakingSpace]",
+ ButtonBox["http://demonstrations.wolfram.com/OctahedralRing/",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/OctahedralRing/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/OctahedralRing/"]
+}], "Text",
+ CellMargins->{{48, Inherited}, {0, Inherited}},
+ FontFamily->"Verdana",
+ FontSize->10,
+ FontColor->GrayLevel[0.5]],
+
+Cell[" ", "Text",
+ CellFrame->{{0, 0}, {0, 1}},
+ CellMargins->{{48, 10}, {4, 28}},
+ CellGroupingRules->{"SectionGrouping", 25},
+ CellFrameMargins->{{48, 48}, {6, 5}},
+ CellFrameColor->RGBColor[0.691905, 0.790311, 0.300252],
+ FontFamily->"Helvetica",
+ FontSize->10,
+ FontWeight->"Bold",
+ FontColor->RGBColor[0.691905, 0.790311, 0.300252]],
+
+Cell[TextData[{
+ "Contributed by: ",
+ ButtonBox["S\[AAcute]ndor Kabai",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/author.html?author=S%E1ndor+Kabai"]\
+, None},
+  ButtonNote->
+   "http://demonstrations.wolfram.com/author.html?author=S%E1ndor+Kabai"]
+}], "Text",
+ CellDingbat->"\[FilledSmallSquare]",
+ CellMargins->{{66, 48}, {2, 4}},
+ FontFamily->"Verdana",
+ FontSize->10,
+ FontColor->GrayLevel[0.6],
+ CellID->323042050],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "A full-function Wolfram ",
+ StyleBox["Mathematica",
+  FontSlant->"Italic"],
+ " 6 system is required to edit this notebook.\n",
+ StyleBox[ButtonBox["GET WOLFRAM MATHEMATICA 6 \[RightGuillemet]",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://www.wolfram.com/products/mathematica/"], None},
+  ButtonNote->"http://www.wolfram.com/products/mathematica/"],
+  FontFamily->"Helvetica",
+  FontWeight->"Bold",
+  FontSlant->"Italic",
+  FontColor->RGBColor[1, 0.42, 0]]
+}], "Text",
+ CellFrame->True,
+ CellMargins->{{48, 68}, {8, 28}},
+ CellFrameMargins->12,
+ CellFrameColor->RGBColor[0.865507, 0.90634, 0.680751],
+ CellChangeTimes->{3.3750111182355957`*^9},
+ ParagraphSpacing->{1., 1.},
+ FontFamily->"Verdana",
+ FontSize->10,
+ FontColor->GrayLevel[0.411765],
+ Background->RGBColor[0.986023, 0.991363, 0.969818]],
+
+Cell[TextData[{
+ "\[Copyright] ",
+ StyleBox[ButtonBox["The Wolfram Demonstrations Project & Contributors",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/"],
+  FontColor->GrayLevel[0.6]],
+ "\[ThickSpace]\[ThickSpace]\[ThickSpace]|\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+ StyleBox[ButtonBox["Terms of Use",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/termsofuse.html"], None},
+  ButtonNote->"http://demonstrations.wolfram.com/termsofuse.html"],
+  FontColor->GrayLevel[0.6]],
+ "\[ThickSpace]\[ThickSpace]\[ThickSpace]|\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+ StyleBox[ButtonBox["Make a new version of this Demonstration \
+\[RightGuillemet]",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/participate/upload.jsp?id=\
+OctahedralRing"], None},
+  ButtonNote->None],
+  FontColor->GrayLevel[0.6]]
+}], "Text",
+ CellFrame->{{0, 0}, {0, 0.5}},
+ CellMargins->{{48, 10}, {20, 50}},
+ CellFrameMargins->{{6, 0}, {6, 6}},
+ CellFrameColor->GrayLevel[0.6],
+ FontFamily->"Verdana",
+ FontSize->9,
+ FontColor->GrayLevel[0.6]]
+}, Open  ]]
+}, Open  ]]
+},
+Editable->True,
+Saveable->False,
+ScreenStyleEnvironment->"Working",
+WindowSize->{710, 650},
+WindowMargins->{{Inherited, Inherited}, {Inherited, 0}},
+WindowElements->{
+ "StatusArea", "MemoryMonitor", "MagnificationPopUp", "VerticalScrollBar", 
+  "MenuBar"},
+WindowTitle->"Octahedral Ring - Source",
+DockedCells->{},
+CellContext->Notebook,
+FrontEndVersion->"6.0 for Microsoft Windows (32-bit) (February 7, 2008)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[590, 23, 207, 4, 70, "Section"],
+Cell[800, 29, 14416, 360, 70, "Input",
+ CellID->665604421]
+}, Open  ]],
+Cell[15231, 392, 6112, 116, 70, "Output",
+ CellID->157859705],
+Cell[CellGroupData[{
+Cell[21368, 512, 373, 9, 70, "Text",
+ CellGroupingRules->{"SectionGrouping", 25}],
+Cell[21744, 523, 862, 24, 70, "Text"],
+Cell[22609, 549, 337, 9, 70, "Text",
+ CellGroupingRules->{"SectionGrouping", 25}],
+Cell[22949, 560, 462, 15, 70, "Text",
+ CellID->323042050],
+Cell[CellGroupData[{
+Cell[23436, 579, 829, 24, 70, "Text"],
+Cell[24268, 605, 1190, 33, 70, "Text"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+(* NotebookSignature 0SzG3a3eIh5GdDDQEtSkb@Z0 *)

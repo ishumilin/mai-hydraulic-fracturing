@@ -1,0 +1,71 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 7.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[      1559,         61]
+NotebookOptionsPosition[      1307,         48]
+NotebookOutlinePosition[      1650,         63]
+CellTagsIndexPosition[      1607,         60]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Block", "[", 
+   RowBox[{
+    RowBox[{"{", "t", "}"}], ",", 
+    RowBox[{
+     RowBox[{"t", "=", "i"}], ";", 
+     RowBox[{"Label", "[", "start1", "]"}], ";", 
+     RowBox[{
+      SubscriptBox["a", 
+       SubscriptBox["t", "t"]], "=", 
+      RowBox[{
+       SubscriptBox["a", 
+        RowBox[{"t", "-", "1"}]], "-", 
+       SubscriptBox["a", "t"]}]}], ";", 
+     RowBox[{
+      SubscriptBox["a", 
+       RowBox[{"t", "-", "1"}]], "=", 
+      SubscriptBox["a", 
+       SubscriptBox["t", "t"]]}], ";", 
+     RowBox[{"t", "--"}], ";", 
+     RowBox[{"While", "[", 
+      RowBox[{
+       RowBox[{"t", ">", 
+        RowBox[{"-", "1"}]}], ",", 
+       RowBox[{"Goto", "[", "start1", "]"}]}], "]"}]}]}], "]"}], 
+  ";"}]], "Input"]
+},
+WindowSize->{607, 505},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"7.0 for Microsoft Windows (32-bit) (November 10, 2008)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[545, 20, 758, 26, 52, "Input"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
