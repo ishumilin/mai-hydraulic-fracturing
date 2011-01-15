@@ -1,0 +1,70 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 7.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[      1694,         60]
+NotebookOptionsPosition[      1441,         47]
+NotebookOutlinePosition[      1784,         62]
+CellTagsIndexPosition[      1741,         59]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{"b", "=", "\[IndentingNewLine]", 
+  RowBox[{
+   SubscriptBox["a", "0"], "=", "\[IndentingNewLine]", 
+   RowBox[{
+    SubscriptBox["a", "1"], "=", "\[IndentingNewLine]", 
+    RowBox[{
+     SubscriptBox["a", "2"], "=", "\[IndentingNewLine]", 
+     RowBox[{
+      SubscriptBox["a", "3"], "=", "\[IndentingNewLine]", 
+      RowBox[{"w", "=", 
+       RowBox[{
+        SubscriptBox["a", "0"], "+", 
+        RowBox[{"3", 
+         SubscriptBox["a", "1"]}], "+", 
+        RowBox[{"5", 
+         SubscriptBox["a", "2"]}], "+", 
+        RowBox[{"37", 
+         SubscriptBox["a", "3"]}], "-", 
+        "b"}]}]}]}]}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"q", "=", 
+  FractionBox[
+   RowBox[{"2", "\[Pi]", "*", "b"}], 
+   SuperscriptBox["w", "4"]]}]}], "Input",
+ CellChangeTimes->{{3.4867102294557137`*^9, 3.4867102368194532`*^9}, {
+  3.486710266890232*^9, 3.486710381829235*^9}}]
+},
+WindowSize->{607, 505},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"7.0 for Microsoft Windows (64-bit) (November 10, 2008)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[545, 20, 892, 25, 167, "Input"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
