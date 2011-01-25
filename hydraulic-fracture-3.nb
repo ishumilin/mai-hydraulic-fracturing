@@ -1,0 +1,5391 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 7.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[    184316,       5382]
+NotebookOptionsPosition[    184056,       5369]
+NotebookOutlinePosition[    184399,       5384]
+CellTagsIndexPosition[    184356,       5381]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{"k", "=", "10"}], "\[IndentingNewLine]", 
+ RowBox[{"n", "=", "10"}], "\[IndentingNewLine]", 
+ RowBox[{"b", "=", "0.3"}], "\[IndentingNewLine]", 
+ RowBox[{
+  SubscriptBox["a", "0"], "=", "1"}], "\[IndentingNewLine]", 
+ RowBox[{"F", "=", 
+  RowBox[{
+   FractionBox[
+    SuperscriptBox["\[Xi]", "2"], "2"], 
+   RowBox[{"Log", "[", 
+    FractionBox[
+     RowBox[{"1", "-", 
+      SqrtBox[
+       RowBox[{"1", "-", 
+        SuperscriptBox["\[Xi]", "2"]}]]}], 
+     RowBox[{"1", "+", 
+      SqrtBox[
+       RowBox[{"1", "-", 
+        SuperscriptBox["\[Xi]", "2"]}]]}]], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"UJ", "=", 
+  RowBox[{"ChebyshevU", "[", 
+   RowBox[{
+    RowBox[{"2", "j"}], ",", "\[Xi]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"UI", "=", 
+  RowBox[{"ChebyshevU", "[", 
+   RowBox[{
+    RowBox[{"2", "i"}], ",", "\[Xi]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"UK", "=", 
+  RowBox[{"ChebyshevU", "[", 
+   RowBox[{
+    RowBox[{"2", "\[Kappa]"}], ",", "\[Xi]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"DUJE", "=", 
+  RowBox[{"D", "[", 
+   RowBox[{
+    RowBox[{"\[Xi]", "*", "UJ"}], ",", "\[Xi]"}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"DUJ", "=", 
+  RowBox[{"D", "[", 
+   RowBox[{"UJ", ",", "\[Xi]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"DUI", "=", 
+  RowBox[{"D", "[", 
+   RowBox[{"UI", ",", "\[Xi]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{
+    SubscriptBox["A", 
+     SubscriptBox["j", "i"]], "=", 
+    RowBox[{"NIntegrate", "[", 
+     RowBox[{
+      RowBox[{
+       FractionBox["2", "\[Pi]"], "*", 
+       SqrtBox[
+        RowBox[{"1", "-", 
+         SuperscriptBox["\[Xi]", "2"]}]], "*", 
+       RowBox[{"(", 
+        RowBox[{"UJ", "+", 
+         RowBox[{"2", "*", "DUJE"}]}], ")"}], "*", "UI"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Xi]", ",", 
+        RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<A\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["A", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{
+    SubscriptBox["B", "j"], "=", 
+    RowBox[{"NIntegrate", "[", 
+     RowBox[{
+      RowBox[{
+       FractionBox["2", "\[Pi]"], "*", 
+       RowBox[{"(", 
+        RowBox[{"UJ", "+", 
+         RowBox[{"2", "*", "DUJE"}]}], ")"}], "*", "F"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Xi]", ",", 
+        RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<B\>\"", "j"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["B", "j"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{
+    SubscriptBox["C", "i"], "=", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox["2", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"2", "i"}], "+", "3"}], ")"}], "\[Pi]"}]]}], "*", 
+     RowBox[{"Beta", "[", 
+      RowBox[{
+       RowBox[{"i", "+", 
+        FractionBox["3", "2"]}], ",", 
+       FractionBox["1", "2"]}], "]"}]}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"For", "[", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ",", 
+    RowBox[{"i", "<", 
+     RowBox[{"(", 
+      RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+    RowBox[{"i", "++"}], ",", 
+    RowBox[{"Print", "@", 
+     RowBox[{"Row", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        SubscriptBox["\"\<C\>\"", "i"], ",", "\"\<=\>\"", ",", 
+        SubscriptBox["C", "i"]}], "}"}], "]"}]}]}], "]"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "0"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["a", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["t", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["t", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "1"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "1"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["t", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["t", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["t", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["t", "0"], ",", 
+          SubscriptBox["t", "1"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "1"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["s", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["s", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "1"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "1"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["s", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["s", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["s", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["s", "0"], ",", 
+          SubscriptBox["s", "1"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "2", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "1"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["p", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["p", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "2"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "2"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["p", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["p", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["p", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["p", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["p", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["p", "2"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["p", "0"], ",", 
+          SubscriptBox["p", "1"], ",", 
+          SubscriptBox["p", "2"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "2"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["u", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["u", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "2"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "2"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["u", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["u", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["u", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["u", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["u", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["u", "2"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["u", "0"], ",", 
+          SubscriptBox["u", "1"], ",", 
+          SubscriptBox["u", "2"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "2"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["m", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["m", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "3"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "3"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["m", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["m", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["m", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["m", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["m", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["m", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["m", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["m", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["m", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["m", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["m", "0"], ",", 
+          SubscriptBox["m", "1"], ",", 
+          SubscriptBox["m", "2"], ",", 
+          SubscriptBox["m", "3"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "3"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["w", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["w", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "3"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "3"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["w", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["w", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["w", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["w", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["w", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["w", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["w", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["w", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["w", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["w", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["w", "0"], ",", 
+          SubscriptBox["w", "1"], ",", 
+          SubscriptBox["w", "2"], ",", 
+          SubscriptBox["w", "3"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "3", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "3"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["y", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["y", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "4"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "4"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["y", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["y", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["y", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["y", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["y", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "0"]]}], ")"}], "*", 
+              SubscriptBox["y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "1"]]}], ")"}], "*", 
+              SubscriptBox["y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "2"]]}], ")"}], "*", 
+              SubscriptBox["y", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "3"]]}], ")"}], "*", 
+              SubscriptBox["y", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "4"]]}], ")"}], "*", 
+              SubscriptBox["y", "4"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "4"]}], "-", 
+              SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["y", "0"], ",", 
+          SubscriptBox["y", "1"], ",", 
+          SubscriptBox["y", "2"], ",", 
+          SubscriptBox["y", "3"], ",", 
+          SubscriptBox["y", "4"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "5", "]"}], "]"}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "4"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["v", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["v", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "4"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "4"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["v", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["v", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["v", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["v", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["v", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["v", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["v", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["v", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["v", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["v", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "0"]]}], ")"}], "*", 
+              SubscriptBox["v", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "1"]]}], ")"}], "*", 
+              SubscriptBox["v", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "2"]]}], ")"}], "*", 
+              SubscriptBox["v", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "3"]]}], ")"}], "*", 
+              SubscriptBox["v", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "4"]]}], ")"}], "*", 
+              SubscriptBox["v", "4"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "4"]}], "-", 
+              SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["v", "0"], ",", 
+          SubscriptBox["v", "1"], ",", 
+          SubscriptBox["v", "2"], ",", 
+          SubscriptBox["v", "3"], ",", 
+          SubscriptBox["v", "4"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "3", "]"}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "4"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["r", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"], ",", 
+     SubscriptBox["s1", "5"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["r", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "5"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "5"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["r", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["r", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["r", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["r", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["r", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["r", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["r", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["r", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["r", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["r", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "0"]]}], ")"}], "*", 
+              SubscriptBox["r", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "1"]]}], ")"}], "*", 
+              SubscriptBox["r", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "2"]]}], ")"}], "*", 
+              SubscriptBox["r", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "3"]]}], ")"}], "*", 
+              SubscriptBox["r", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "4"]]}], ")"}], "*", 
+              SubscriptBox["r", "4"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "4"]}], "-", 
+              SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "0"]]}], ")"}], "*", 
+              SubscriptBox["r", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "1"]]}], ")"}], "*", 
+              SubscriptBox["r", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "2"]]}], ")"}], "*", 
+              SubscriptBox["r", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "3"]]}], ")"}], "*", 
+              SubscriptBox["r", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "4"]]}], ")"}], "*", 
+              SubscriptBox["r", "4"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "5"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "5"]]}], ")"}], "*", 
+              SubscriptBox["r", "5"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "5"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "5"]}], "-", 
+              SubscriptBox["E", "5"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["r", "0"], ",", 
+          SubscriptBox["r", "1"], ",", 
+          SubscriptBox["r", "2"], ",", 
+          SubscriptBox["r", "3"], ",", 
+          SubscriptBox["r", "4"], ",", 
+          SubscriptBox["r", "5"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "5", "]"}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "5"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["Y", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"], ",", 
+     SubscriptBox["s1", "5"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["Y", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "5"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "5"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["Y", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["Y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["Y", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["Y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["Y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["Y", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["Y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["Y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["Y", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["Y", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "0"]]}], ")"}], "*", 
+              SubscriptBox["Y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "1"]]}], ")"}], "*", 
+              SubscriptBox["Y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "2"]]}], ")"}], "*", 
+              SubscriptBox["Y", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "3"]]}], ")"}], "*", 
+              SubscriptBox["Y", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "4"]]}], ")"}], "*", 
+              SubscriptBox["Y", "4"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "4"]}], "-", 
+              SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "0"]]}], ")"}], "*", 
+              SubscriptBox["Y", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "1"]]}], ")"}], "*", 
+              SubscriptBox["Y", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "2"]]}], ")"}], "*", 
+              SubscriptBox["Y", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "3"]]}], ")"}], "*", 
+              SubscriptBox["Y", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "4"]]}], ")"}], "*", 
+              SubscriptBox["Y", "4"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "5"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "5"]]}], ")"}], "*", 
+              SubscriptBox["Y", "5"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "5"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "5"]}], "-", 
+              SubscriptBox["E", "5"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["Y", "0"], ",", 
+          SubscriptBox["Y", "1"], ",", 
+          SubscriptBox["Y", "2"], ",", 
+          SubscriptBox["Y", "3"], ",", 
+          SubscriptBox["Y", "4"], ",", 
+          SubscriptBox["Y", "5"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "5", "]"}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "5"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["R", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"], ",", 
+     SubscriptBox["s1", "5"], ",", 
+     SubscriptBox["s1", "6"]}], "}"}], "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        SubscriptBox["R", "j"], ",", 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "0", ",", "6"}], "}"}]}], "]"}], "/.", 
+      RowBox[{"Solve", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            UnderoverscriptBox["\[Sum]", 
+             RowBox[{"\[Kappa]", "=", "0"}], "6"], 
+            RowBox[{
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+             SubscriptBox["R", "\[Kappa]"]}]}], "==", "1"}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "0"]]}], ")"}], "*", 
+              SubscriptBox["R", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["1", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["1", "1"]]}], ")"}], "*", 
+              SubscriptBox["R", "1"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "1"]}], "-", 
+              SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "0"]]}], ")"}], "*", 
+              SubscriptBox["R", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "1"]]}], ")"}], "*", 
+              SubscriptBox["R", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["2", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["2", "2"]]}], ")"}], "*", 
+              SubscriptBox["R", "2"]}]}], ")"}], "==", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "2"]}], "-", 
+              SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "0"]]}], ")"}], "*", 
+              SubscriptBox["R", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "1"]]}], ")"}], "*", 
+              SubscriptBox["R", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "2"]]}], ")"}], "*", 
+              SubscriptBox["R", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["3", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["3", "3"]]}], ")"}], "*", 
+              SubscriptBox["R", "3"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "3"]}], "-", 
+              SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "0"]]}], ")"}], "*", 
+              SubscriptBox["R", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "1"]]}], ")"}], "*", 
+              SubscriptBox["R", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "2"]]}], ")"}], "*", 
+              SubscriptBox["R", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "3"]]}], ")"}], "*", 
+              SubscriptBox["R", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["4", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["4", "4"]]}], ")"}], "*", 
+              SubscriptBox["R", "4"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "4"]}], "-", 
+              SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "0"]]}], ")"}], "*", 
+              SubscriptBox["R", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "1"]]}], ")"}], "*", 
+              SubscriptBox["R", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "2"]]}], ")"}], "*", 
+              SubscriptBox["R", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "3"]]}], ")"}], "*", 
+              SubscriptBox["R", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "4"]]}], ")"}], "*", 
+              SubscriptBox["R", "4"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["5", "5"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["5", "5"]]}], ")"}], "*", 
+              SubscriptBox["R", "5"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "5"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "5"]}], "-", 
+              SubscriptBox["E", "5"]}], ")"}], "*", "b"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "0"]]}], ")"}], "*", 
+              SubscriptBox["R", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "1"]]}], ")"}], "*", 
+              SubscriptBox["R", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "2"]]}], ")"}], "*", 
+              SubscriptBox["R", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "3"]]}], ")"}], "*", 
+              SubscriptBox["R", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "4"]]}], ")"}], "*", 
+              SubscriptBox["R", "4"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "5"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "5"]]}], ")"}], "*", 
+              SubscriptBox["R", "5"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["6", "6"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["6", "6"]]}], ")"}], "*", 
+              SubscriptBox["R", "6"]}]}], ")"}], "\[Equal]", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"4", 
+               SuperscriptBox[
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "6"]}], "-", 
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], "*", 
+               SubscriptBox["B", "6"]}], "-", 
+              SubscriptBox["E", "6"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          SubscriptBox["R", "0"], ",", 
+          SubscriptBox["R", "1"], ",", 
+          SubscriptBox["R", "2"], ",", 
+          SubscriptBox["R", "3"], ",", 
+          SubscriptBox["R", "4"], ",", 
+          SubscriptBox["R", "5"], ",", 
+          SubscriptBox["R", "6"]}], "}"}]}], "]"}]}], ")"}], "[", 
+    RowBox[{"[", "5", "]"}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "6"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["T", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"], ",", 
+     SubscriptBox["s1", "5"], ",", 
+     SubscriptBox["s1", "6"]}], "}"}], "=", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{
+       SubscriptBox["T", "j"], ",", 
+       RowBox[{"{", 
+        RowBox[{"j", ",", "0", ",", "6"}], "}"}]}], "]"}], "/.", 
+     RowBox[{"Solve", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           UnderoverscriptBox["\[Sum]", 
+            RowBox[{"\[Kappa]", "=", "0"}], "6"], 
+           RowBox[{
+            SuperscriptBox[
+             RowBox[{"(", 
+              RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+            SubscriptBox["T", "\[Kappa]"]}]}], "==", "1"}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["1", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["1", "0"]]}], ")"}], "*", 
+             SubscriptBox["T", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["1", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["1", "1"]]}], ")"}], "*", 
+             SubscriptBox["T", "1"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "1"]}], "-", 
+             SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["2", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["2", "0"]]}], ")"}], "*", 
+             SubscriptBox["T", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["2", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["2", "1"]]}], ")"}], "*", 
+             SubscriptBox["T", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["2", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["2", "2"]]}], ")"}], "*", 
+             SubscriptBox["T", "2"]}]}], ")"}], "==", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "2"]}], "-", 
+             SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "0"]]}], ")"}], "*", 
+             SubscriptBox["T", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "1"]]}], ")"}], "*", 
+             SubscriptBox["T", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "2"]]}], ")"}], "*", 
+             SubscriptBox["T", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "3"]]}], ")"}], "*", 
+             SubscriptBox["T", "3"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "3"]}], "-", 
+             SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "0"]]}], ")"}], "*", 
+             SubscriptBox["T", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "1"]]}], ")"}], "*", 
+             SubscriptBox["T", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "2"]]}], ")"}], "*", 
+             SubscriptBox["T", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "3"]]}], ")"}], "*", 
+             SubscriptBox["T", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "4"]]}], ")"}], "*", 
+             SubscriptBox["T", "4"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "4"]}], "-", 
+             SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "0"]]}], ")"}], "*", 
+             SubscriptBox["T", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "1"]]}], ")"}], "*", 
+             SubscriptBox["T", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "2"]]}], ")"}], "*", 
+             SubscriptBox["T", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "3"]]}], ")"}], "*", 
+             SubscriptBox["T", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "4"]]}], ")"}], "*", 
+             SubscriptBox["T", "4"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "5"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "5"]]}], ")"}], "*", 
+             SubscriptBox["T", "5"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "5"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "5"]}], "-", 
+             SubscriptBox["E", "5"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "0"]]}], ")"}], "*", 
+             SubscriptBox["T", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "1"]]}], ")"}], "*", 
+             SubscriptBox["T", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "2"]]}], ")"}], "*", 
+             SubscriptBox["T", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "3"]]}], ")"}], "*", 
+             SubscriptBox["T", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "4"]]}], ")"}], "*", 
+             SubscriptBox["T", "4"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "5"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "5"]]}], ")"}], "*", 
+             SubscriptBox["T", "5"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "6"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "6"]]}], ")"}], "*", 
+             SubscriptBox["T", "6"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "6"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "6"]}], "-", 
+             SubscriptBox["E", "6"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         SubscriptBox["T", "0"], ",", 
+         SubscriptBox["T", "1"], ",", 
+         SubscriptBox["T", "2"], ",", 
+         SubscriptBox["T", "3"], ",", 
+         SubscriptBox["T", "4"], ",", 
+         SubscriptBox["T", "5"], ",", 
+         SubscriptBox["T", "6"]}], "}"}]}], "]"}]}], ")"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "6"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["N", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     SubscriptBox["s1", "0"], ",", 
+     SubscriptBox["s1", "1"], ",", 
+     SubscriptBox["s1", "2"], ",", 
+     SubscriptBox["s1", "3"], ",", 
+     SubscriptBox["s1", "4"], ",", 
+     SubscriptBox["s1", "5"], ",", 
+     SubscriptBox["s1", "6"], ",", 
+     SubscriptBox["s1", "7"]}], "}"}], "=", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{
+       SubscriptBox["N", "j"], ",", 
+       RowBox[{"{", 
+        RowBox[{"j", ",", "0", ",", "7"}], "}"}]}], "]"}], "/.", 
+     RowBox[{"Solve", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           UnderoverscriptBox["\[Sum]", 
+            RowBox[{"\[Kappa]", "=", "0"}], "7"], 
+           RowBox[{
+            SuperscriptBox[
+             RowBox[{"(", 
+              RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+            SubscriptBox["N", "\[Kappa]"]}]}], "==", "1"}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["1", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["1", "0"]]}], ")"}], "*", 
+             SubscriptBox["N", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["1", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["1", "1"]]}], ")"}], "*", 
+             SubscriptBox["N", "1"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "1"]}], "-", 
+             SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["2", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["2", "0"]]}], ")"}], "*", 
+             SubscriptBox["N", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["2", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["2", "1"]]}], ")"}], "*", 
+             SubscriptBox["N", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["2", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["2", "2"]]}], ")"}], "*", 
+             SubscriptBox["N", "2"]}]}], ")"}], "==", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "2"]}], "-", 
+             SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "0"]]}], ")"}], "*", 
+             SubscriptBox["N", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "1"]]}], ")"}], "*", 
+             SubscriptBox["N", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "2"]]}], ")"}], "*", 
+             SubscriptBox["N", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["3", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["3", "3"]]}], ")"}], "*", 
+             SubscriptBox["R", "3"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "3"]}], "-", 
+             SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "0"]]}], ")"}], "*", 
+             SubscriptBox["N", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "1"]]}], ")"}], "*", 
+             SubscriptBox["N", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "2"]]}], ")"}], "*", 
+             SubscriptBox["N", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "3"]]}], ")"}], "*", 
+             SubscriptBox["N", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["4", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["4", "4"]]}], ")"}], "*", 
+             SubscriptBox["N", "4"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "4"]}], "-", 
+             SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "0"]]}], ")"}], "*", 
+             SubscriptBox["N", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "1"]]}], ")"}], "*", 
+             SubscriptBox["N", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "2"]]}], ")"}], "*", 
+             SubscriptBox["N", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "3"]]}], ")"}], "*", 
+             SubscriptBox["N", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "4"]]}], ")"}], "*", 
+             SubscriptBox["N", "4"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["5", "5"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["5", "5"]]}], ")"}], "*", 
+             SubscriptBox["N", "5"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "5"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "5"]}], "-", 
+             SubscriptBox["E", "5"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "0"]]}], ")"}], "*", 
+             SubscriptBox["N", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "1"]]}], ")"}], "*", 
+             SubscriptBox["N", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "2"]]}], ")"}], "*", 
+             SubscriptBox["N", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "3"]]}], ")"}], "*", 
+             SubscriptBox["N", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "4"]]}], ")"}], "*", 
+             SubscriptBox["N", "4"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "5"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "5"]]}], ")"}], "*", 
+             SubscriptBox["N", "5"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["6", "6"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["6", "6"]]}], ")"}], "*", 
+             SubscriptBox["N", "6"]}]}], ")"}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "6"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "6"]}], "-", 
+             SubscriptBox["E", "6"]}], ")"}], "*", "b"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "0"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "0"]]}], ")"}], "*", 
+              SubscriptBox["N", "0"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "1"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "1"]]}], ")"}], "*", 
+              SubscriptBox["N", "1"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "2"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "2"]]}], ")"}], "*", 
+              SubscriptBox["N", "2"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "3"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "3"]]}], ")"}], "*", 
+              SubscriptBox["N", "3"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "4"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "4"]]}], ")"}], "*", 
+              SubscriptBox["N", "4"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "5"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "5"]]}], ")"}], "*", 
+              SubscriptBox["N", "5"]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 FractionBox["4", 
+                  RowBox[{"3", "c"}]], 
+                 SubscriptBox["A", 
+                  SubscriptBox["7", "6"]]}], "+", 
+                SubscriptBox["D", 
+                 SubscriptBox["7", "6"]]}], ")"}], "*", 
+              SubscriptBox["N", "6"]}]}], ")"}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["7", "7"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["7", "7"]]}], ")"}], "*", 
+            SubscriptBox["N", "7"]}]}], "\[Equal]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", 
+              SuperscriptBox[
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "7"]}], "-", 
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], "*", 
+              SubscriptBox["B", "7"]}], "-", 
+             SubscriptBox["E", "7"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         SubscriptBox["N", "0"], ",", 
+         SubscriptBox["N", "1"], ",", 
+         SubscriptBox["N", "2"], ",", 
+         SubscriptBox["N", "3"], ",", 
+         SubscriptBox["N", "4"], ",", 
+         SubscriptBox["N", "5"], ",", 
+         SubscriptBox["N", "6"], ",", 
+         SubscriptBox["N", "7"]}], "}"}]}], "]"}]}], ")"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"h", "=", 
+  RowBox[{
+   RowBox[{
+    SqrtBox[
+     RowBox[{"1", "-", 
+      SuperscriptBox["\[Xi]", "2"]}]], 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{"\[Kappa]", "=", "0"}], "7"], 
+     RowBox[{"UK", "*", 
+      SubscriptBox["s1", "\[Kappa]"]}]}]}], "+", 
+   RowBox[{"b", "*", "F"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Block", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Xi]", ",", "i"}], "}"}], ",", 
+   RowBox[{
+    RowBox[{"i", "=", "0"}], ";", 
+    RowBox[{"Label", "[", "start", "]"}], ";", 
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"j", "=", "0"}], ",", 
+      RowBox[{"j", "<", 
+       RowBox[{"(", 
+        RowBox[{"i", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"j", "++"}], ",", 
+      RowBox[{
+       SubscriptBox["D", 
+        SubscriptBox["i", "j"]], "=", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          FractionBox[
+           RowBox[{"2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"2", "j"}], "+", "1"}], ")"}]}], "\[Pi]"], "*", "DUJ", 
+          "*", 
+          SuperscriptBox[
+           RowBox[{"(", "h", ")"}], "3"], "*", "DUI"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Xi]", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}]}], "]"}], ";", 
+    RowBox[{
+     SubscriptBox["E", "i"], "=", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "DUI", "*", 
+        SuperscriptBox[
+         RowBox[{"(", "h", ")"}], "3"], "*", 
+        RowBox[{"Sign", "[", "\[Xi]", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"\[Xi]", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], ";", 
+    RowBox[{"i", "++"}], ";", 
+    RowBox[{"While", "[", 
+     RowBox[{
+      RowBox[{"i", "<", 
+       RowBox[{"(", 
+        RowBox[{"n", "+", "1"}], ")"}]}], ",", 
+      RowBox[{"Goto", "[", "start", "]"}]}], "]"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<D\>\"", 
+        SubscriptBox["j", "i"]], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["D", 
+        SubscriptBox["j", "i"]]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "@", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["\"\<E\>\"", "i"], ",", "\"\<=\>\"", ",", 
+       SubscriptBox["E", "i"]}], "}"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "0", ",", "n"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"c", "=", 
+  RowBox[{
+   SubscriptBox["M", "0"], "-", 
+   RowBox[{
+    FractionBox["1", "3"], "b"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    SubscriptBox["s1", "0"], ",", 
+    SubscriptBox["s1", "1"], ",", 
+    SubscriptBox["s1", "2"], ",", 
+    SubscriptBox["s1", "3"], ",", 
+    SubscriptBox["s1", "4"], ",", 
+    SubscriptBox["s1", "5"], ",", 
+    SubscriptBox["s1", "6"], ",", 
+    SubscriptBox["s1", "7"]}], "}"}], "=", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"Table", "[", 
+     RowBox[{
+      SubscriptBox["M", "j"], ",", 
+      RowBox[{"{", 
+       RowBox[{"j", ",", "0", ",", "7"}], "}"}]}], "]"}], "/.", 
+    RowBox[{"Solve", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          UnderoverscriptBox["\[Sum]", 
+           RowBox[{"\[Kappa]", "=", "0"}], "7"], 
+          RowBox[{
+           SuperscriptBox[
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "\[Kappa]"], "*", 
+           SubscriptBox["M", "\[Kappa]"]}]}], "==", "1"}], ",", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["1", "0"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["1", "0"]]}], ")"}], "*", 
+            SubscriptBox["M", "0"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["1", "1"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["1", "1"]]}], ")"}], "*", 
+            SubscriptBox["M", "1"]}]}], ")"}], "\[Equal]", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "1"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "1"]}], "-", 
+            SubscriptBox["E", "1"]}], ")"}], "*", "b"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["2", "0"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["2", "0"]]}], ")"}], "*", 
+            SubscriptBox["M", "0"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["2", "1"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["2", "1"]]}], ")"}], "*", 
+            SubscriptBox["M", "1"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["2", "2"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["2", "2"]]}], ")"}], "*", 
+            SubscriptBox["M", "2"]}]}], ")"}], "==", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "2"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "2"]}], "-", 
+            SubscriptBox["E", "2"]}], ")"}], "*", "b"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["3", "0"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["3", "0"]]}], ")"}], "*", 
+            SubscriptBox["M", "0"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["3", "1"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["3", "1"]]}], ")"}], "*", 
+            SubscriptBox["M", "1"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["3", "2"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["3", "2"]]}], ")"}], "*", 
+            SubscriptBox["M", "2"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["3", "3"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["3", "3"]]}], ")"}], "*", 
+            SubscriptBox["R", "3"]}]}], ")"}], "\[Equal]", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "3"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "3"]}], "-", 
+            SubscriptBox["E", "3"]}], ")"}], "*", "b"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["4", "0"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["4", "0"]]}], ")"}], "*", 
+            SubscriptBox["M", "0"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["4", "1"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["4", "1"]]}], ")"}], "*", 
+            SubscriptBox["M", "1"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["4", "2"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["4", "2"]]}], ")"}], "*", 
+            SubscriptBox["M", "2"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["4", "3"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["4", "3"]]}], ")"}], "*", 
+            SubscriptBox["M", "3"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["4", "4"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["4", "4"]]}], ")"}], "*", 
+            SubscriptBox["M", "4"]}]}], ")"}], "\[Equal]", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "4"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "4"]}], "-", 
+            SubscriptBox["E", "4"]}], ")"}], "*", "b"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["5", "0"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["5", "0"]]}], ")"}], "*", 
+            SubscriptBox["M", "0"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["5", "1"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["5", "1"]]}], ")"}], "*", 
+            SubscriptBox["M", "1"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["5", "2"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["5", "2"]]}], ")"}], "*", 
+            SubscriptBox["M", "2"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["5", "3"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["5", "3"]]}], ")"}], "*", 
+            SubscriptBox["M", "3"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["5", "4"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["5", "4"]]}], ")"}], "*", 
+            SubscriptBox["M", "4"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["5", "5"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["5", "5"]]}], ")"}], "*", 
+            SubscriptBox["M", "5"]}]}], ")"}], "\[Equal]", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "5"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "5"]}], "-", 
+            SubscriptBox["E", "5"]}], ")"}], "*", "b"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "0"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "0"]]}], ")"}], "*", 
+            SubscriptBox["M", "0"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "1"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "1"]]}], ")"}], "*", 
+            SubscriptBox["M", "1"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "2"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "2"]]}], ")"}], "*", 
+            SubscriptBox["M", "2"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "3"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "3"]]}], ")"}], "*", 
+            SubscriptBox["M", "3"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "4"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "4"]]}], ")"}], "*", "M"}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "5"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "5"]]}], ")"}], "*", 
+            SubscriptBox["M", "5"]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               FractionBox["4", 
+                RowBox[{"3", "c"}]], 
+               SubscriptBox["A", 
+                SubscriptBox["6", "6"]]}], "+", 
+              SubscriptBox["D", 
+               SubscriptBox["6", "6"]]}], ")"}], "*", 
+            SubscriptBox["M", "6"]}]}], ")"}], "\[Equal]", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "6"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "6"]}], "-", 
+            SubscriptBox["E", "6"]}], ")"}], "*", "b"}]}], ",", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "0"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "0"]]}], ")"}], "*", 
+             SubscriptBox["M", "0"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "1"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "1"]]}], ")"}], "*", 
+             SubscriptBox["M", "1"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "2"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "2"]]}], ")"}], "*", 
+             SubscriptBox["M", "2"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "3"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "3"]]}], ")"}], "*", 
+             SubscriptBox["M", "3"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "4"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "4"]]}], ")"}], "*", 
+             SubscriptBox["M", "4"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "5"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "5"]]}], ")"}], "*", 
+             SubscriptBox["M", "5"]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                FractionBox["4", 
+                 RowBox[{"3", "c"}]], 
+                SubscriptBox["A", 
+                 SubscriptBox["7", "6"]]}], "+", 
+               SubscriptBox["D", 
+                SubscriptBox["7", "6"]]}], ")"}], "*", 
+             SubscriptBox["M", "6"]}]}], ")"}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              FractionBox["4", 
+               RowBox[{"3", "c"}]], 
+              SubscriptBox["A", 
+               SubscriptBox["7", "7"]]}], "+", 
+             SubscriptBox["D", 
+              SubscriptBox["7", "7"]]}], ")"}], "*", 
+           SubscriptBox["M", "7"]}]}], "\[Equal]", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"4", 
+             SuperscriptBox[
+              RowBox[{"(", 
+               RowBox[{"-", "1"}], ")"}], "7"]}], "-", 
+            RowBox[{
+             FractionBox["4", 
+              RowBox[{"3", "c"}]], "*", 
+             SubscriptBox["B", "7"]}], "-", 
+            SubscriptBox["E", "7"]}], ")"}], "*", "b"}]}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        SubscriptBox["M", "0"], ",", 
+        SubscriptBox["M", "1"], ",", 
+        SubscriptBox["M", "2"], ",", 
+        SubscriptBox["M", "3"], ",", 
+        SubscriptBox["M", "4"], ",", 
+        SubscriptBox["M", "5"], ",", 
+        SubscriptBox["M", "6"], ",", 
+        SubscriptBox["M", "7"]}], "}"}]}], "]"}]}], ")"}]}]}], "Input",
+ CellChangeTimes->{{3.4774709570146484`*^9, 3.4774709609189453`*^9}, {
+   3.477471177334961*^9, 3.4774712835039062`*^9}, {3.4774713152939453`*^9, 
+   3.4774714841289062`*^9}, 3.477471540540039*^9, {3.4774716507246094`*^9, 
+   3.4774716630410156`*^9}, {3.4774717967304688`*^9, 
+   3.4774718205507812`*^9}, {3.477472917705078*^9, 3.4774729196347656`*^9}, 
+   3.4774730101777344`*^9, {3.477473123986328*^9, 3.477473180783203*^9}, {
+   3.477473433533203*^9, 3.477473521220703*^9}, 3.477473850305664*^9, {
+   3.477474099321289*^9, 3.477474128915039*^9}, {3.477474235024414*^9, 
+   3.477474244993164*^9}, {3.477474372040039*^9, 3.477474423623047*^9}, {
+   3.477474538435547*^9, 3.477474545951172*^9}, {3.477474713107422*^9, 
+   3.477474738935547*^9}, {3.477474864685547*^9, 3.477474890732422*^9}, {
+   3.477477567504883*^9, 3.477477616020508*^9}, {3.477477661989258*^9, 
+   3.477477685661133*^9}, {3.477477756192383*^9, 3.477477760958008*^9}, {
+   3.477477862958008*^9, 3.477477916270508*^9}, 3.477477988442383*^9, {
+   3.477478055676758*^9, 3.477478083020508*^9}, {3.477478501473633*^9, 
+   3.4774785373759766`*^9}, {3.4774786524960938`*^9, 
+   3.4774786575058594`*^9}, {3.477478791857422*^9, 3.477478798319336*^9}, {
+   3.477478884595703*^9, 3.4774788886484375`*^9}, {3.4774790314970703`*^9, 
+   3.4774790401533203`*^9}, {3.4774791977773438`*^9, 
+   3.4774792022783203`*^9}, {3.4774793405634766`*^9, 
+   3.4774793527685547`*^9}, {3.4774794837216797`*^9, 
+   3.4774794850507812`*^9}, {3.4774797737851562`*^9, 
+   3.4774799370195312`*^9}, {3.4774799791289062`*^9, 
+   3.4774802069257812`*^9}, {3.4774803606435547`*^9, 
+   3.4774803694091797`*^9}, {3.4774804773779297`*^9, 
+   3.4774804893935547`*^9}, {3.4774805864873047`*^9, 
+   3.4774805992216797`*^9}, {3.477490371138672*^9, 3.477490375216797*^9}, 
+   3.477490717833008*^9, {3.4774911426884766`*^9, 3.4774911596103516`*^9}, {
+   3.4774912602666016`*^9, 3.4774912662353516`*^9}, {3.47749143078125*^9, 
+   3.4774914341875*^9}, {3.477491987649414*^9, 3.477492091696289*^9}, {
+   3.477492193029297*^9, 3.477492196529297*^9}, {3.477492325270508*^9, 
+   3.477492329661133*^9}, {3.4774927051796875`*^9, 3.4774927478984375`*^9}, {
+   3.4774929617998047`*^9, 3.4774929650654297`*^9}, {3.4774930382216797`*^9, 
+   3.4774931266591797`*^9}, 3.477493299323242*^9, 3.4774933973222656`*^9, {
+   3.4774937026445312`*^9, 3.4774937110820312`*^9}, {3.477493961196289*^9, 
+   3.477493995508789*^9}, {3.477494212290039*^9, 3.477494221477539*^9}, {
+   3.477494701088867*^9, 3.477494703901367*^9}, {3.477494872260742*^9, 
+   3.477494878729492*^9}, {3.477494925901367*^9, 3.477494929057617*^9}, {
+   3.477494985323242*^9, 3.477495018088867*^9}, {3.4774951459501953`*^9, 
+   3.4774951626220703`*^9}, {3.4774953112929688`*^9, 
+   3.4774953164804688`*^9}, {3.4774956779492188`*^9, 
+   3.4774957098398438`*^9}, {3.4774957647158203`*^9, 3.4774963116171875`*^9}, 
+   3.4774964266796875`*^9, 3.4774965257109375`*^9, {3.477497027133789*^9, 
+   3.477497050290039*^9}, {3.4774972940791016`*^9, 3.4774973149228516`*^9}, {
+   3.4774974275634766`*^9, 3.4774974301259766`*^9}, 3.4774976543447266`*^9, {
+   3.477500506350586*^9, 3.477500524756836*^9}, {3.477500669381836*^9, 
+   3.477500670428711*^9}, 3.477500842694336*^9, {3.477501117209961*^9, 
+   3.477501133225586*^9}, {3.477501383163086*^9, 3.477501396100586*^9}, 
+   3.477501688098633*^9, {3.4775027482910156`*^9, 3.4775027647929688`*^9}, 
+   3.4775029419541016`*^9, {3.4775030846621094`*^9, 3.4775030896933594`*^9}, 
+   3.4775032188808594`*^9, {3.4775034602402344`*^9, 3.4775034616933594`*^9}, {
+   3.4775056423242188`*^9, 3.4775059444101562`*^9}, {3.4775061840546875`*^9, 
+   3.4775062218359375`*^9}, {3.4775063780234375`*^9, 
+   3.4775064317265625`*^9}, {3.4775066021640625`*^9, 3.4775066051015625`*^9}, 
+   3.4775071202646484`*^9, 3.47750823621875*^9, 3.4775528474700623`*^9, {
+   3.477554651069672*^9, 3.4775546528802185`*^9}, 3.477560780745117*^9, 
+   3.477560976854375*^9, {3.47756109612*^9, 3.477561099979375*^9}, {
+   3.4775624104178514`*^9, 3.4775624220116014`*^9}, {3.477562554095586*^9, 
+   3.477562555189336*^9}, 3.4775627425340624`*^9, {3.477605659*^9, 
+   3.47760570453125*^9}, {3.477605876328125*^9, 3.47760592325*^9}, {
+   3.47760613140625*^9, 3.4776061320625*^9}, {3.477606385578125*^9, 
+   3.477606397875*^9}, {3.477606457921875*^9, 3.47760664603125*^9}, {
+   3.477606684203125*^9, 3.47760683046875*^9}, {3.47760687634375*^9, 
+   3.477607082203125*^9}, {3.477607128546875*^9, 3.47760721721875*^9}, {
+   3.477607248515625*^9, 3.4776074363125*^9}, {3.477607468109375*^9, 
+   3.477607516765625*^9}, {3.477607551140625*^9, 3.47760807996875*^9}, {
+   3.477608225515625*^9, 3.47760822790625*^9}, {3.4776084067841797`*^9, 
+   3.4776084072822266`*^9}, {3.4776085581689453`*^9, 3.477608561051758*^9}, {
+   3.477608714767578*^9, 3.4776087183271484`*^9}, 3.4776089460039062`*^9, 
+   3.477609327473633*^9, {3.477609771692383*^9, 3.477609877551758*^9}, {
+   3.477610134489258*^9, 3.477610144973633*^9}, {3.477610713083008*^9, 
+   3.477610716520508*^9}, 3.477611245298828*^9, 3.477611433810547*^9, {
+   3.477611654845703*^9, 3.477611656970703*^9}, {3.477611871361328*^9, 
+   3.477611877126953*^9}, {3.477633953901367*^9, 3.477633956698242*^9}}]
+},
+WindowSize->{496, 690},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+FrontEndVersion->"7.0 for Microsoft Windows (32-bit) (November 10, 2008)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[545, 20, 183507, 5347, 13110, "Input"]
+}
+]
+*)
+
+(* End of internal cache information *)
